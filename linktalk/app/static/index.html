@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="LinkTalk — shorten links, track clicks, and chat in real time from one secure workspace.">
+  <title>LinkTalk — Short links &amp; real-time chat</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <!-- ============================== AUTH ============================== -->
+  <main id="auth-view" class="auth-layout">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="brand brand-hero">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.2 14.8 14.8 9.2"/>
+            <path d="M7.4 12.2 5.9 13.7a3.6 3.6 0 0 0 5.1 5.1l2.2-2.2"/>
+            <path d="M16.6 11.8l1.5-1.5a3.6 3.6 0 0 0-5.1-5.1l-2.2 2.2"/>
+          </svg>
+        </span>
+        <span class="brand-name">LinkTalk</span>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Short links meet real-time chat</p>
+        <h1 id="hero-title">Short links that <span class="gradient-text">start conversations.</span></h1>
+        <p class="hero-lead">
+          LinkTalk brings a URL shortener with live click analytics and team chat into one calm,
+          secure workspace. Create a link, drop it in a room, and watch what happens next.
+        </p>
+      </div>
+
+      <ul class="feature-list" aria-label="Highlights">
+        <li>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
+          </span>
+          <div><strong>Shorten &amp; track</strong><span>Validated URLs, memorable aliases, and click counts that update on every visit.</span></div>
+        </li>
+        <li>
+          <span class="feature-icon feature-icon-violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H6l-3 2 1-5a8 8 0 1 1 17-5Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+          </span>
+          <div><strong>Chat in real time</strong><span>Rooms with instant delivery, presence, and typing indicators over WebSockets.</span></div>
+        </li>
+        <li>
+          <span class="feature-icon feature-icon-amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div><strong>One secure account</strong><span>Argon2id password hashing, JWT access tokens, and ownership checks on every resource.</span></div>
+        </li>
+      </ul>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="float-card float-link-card">
+          <div class="float-card-head">
+            <span class="float-dot"></span>
+            <span>Short link</span>
+            <span class="float-live"><i></i> Live</span>
+          </div>
+          <div class="float-url">linktalk.app/<strong>launch-day</strong></div>
+          <div class="float-card-foot">
+            <span class="float-clicks">248 clicks</span>
+            <span class="spark-bars"><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:60%"></i><i style="--h:92%"></i><i style="--h:100%"></i></span>
+          </div>
+        </div>
+        <div class="float-card float-chat-card">
+          <div class="mini-bubble-row">
+            <span class="mini-avatar avatar-c0">A</span>
+            <div class="mini-bubble">The launch page is live — sharing the short link now.</div>
+          </div>
+          <div class="mini-bubble-row is-own">
+            <div class="mini-bubble mini-bubble-own">Already seeing clicks come in. Nice work!</div>
+          </div>
+          <div class="mini-typing"><span class="mini-dots"><i></i><i></i><i></i></span> 2 people typing</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-panel" aria-label="Account access">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+          <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" data-auth-tab="login">Sign in</button>
+          <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-tab="register">Create account</button>
+        </div>
+
+        <div class="auth-heading">
+          <h2 id="auth-title">Welcome back</h2>
+          <p id="auth-subtitle">Sign in to manage your links and join the conversation.</p>
+        </div>
+
+        <div id="auth-error" class="alert alert-error" role="alert" hidden></div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="ada_lovelace" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Your password" required>
+          </div>
+          <button id="login-submit" type="submit" class="btn btn-primary btn-block btn-lg">Sign in</button>
+        </form>
+
+        <form id="register-form" class="auth-form" novalidate hidden>
+          <div class="field">
+            <label for="register-username">Username</label>
+            <input id="register-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="30" placeholder="ada_lovelace" required>
+            <span class="field-hint">3–30 characters: letters, numbers, and underscores.</span>
+          </div>
+          <div class="field">
+            <label for="register-email">Email</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="ada@example.com" required>
+          </div>
+          <div class="field">
+            <label for="register-password">Password</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required>
+            <span class="field-hint">Use at least 8 characters. Your password is hashed with Argon2id.</span>
+          </div>
+          <button id="register-submit" type="submit" class="btn btn-primary btn-block btn-lg">Create account</button>
+        </form>
+
+        <p class="auth-footnote">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Protected with Argon2id hashing and signed JWT access tokens.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ WORKSPACE =========================== -->
+  <div id="workspace" class="workspace" hidden>
+    <header class="topbar">
+      <a class="brand" href="#" id="topbar-brand" aria-label="LinkTalk home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.2 14.8 14.8 9.2"/>
+            <path d="M7.4 12.2 5.9 13.7a3.6 3.6 0 0 0 5.1 5.1l2.2-2.2"/>
+            <path d="M16.6 11.8l1.5-1.5a3.6 3.6 0 0 0-5.1-5.1l-2.2 2.2"/>
+          </svg>
+        </span>
+        <span class="brand-name">LinkTalk</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-tab is-active" data-view="links" aria-current="page">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
+          <span>Links</span>
+          <span id="nav-links-count" class="nav-badge" hidden>0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="chat">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H6l-3 2 1-5a8 8 0 1 1 17-5Z"/></svg>
+          <span>Chat</span>
+          <span id="chat-unread-badge" class="nav-badge nav-badge-accent" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-user">
+        <div class="user-chip" title="Signed in">
+          <span id="user-avatar" class="avatar avatar-c0" aria-hidden="true">LT</span>
+          <span class="user-chip-text">
+            <strong id="user-name">—</strong>
+            <span id="user-email">—</span>
+          </span>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm" title="Sign out">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>Sign out</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="page">
+      <!-- ------------------------------ LINKS ------------------------------ -->
+      <section id="links-view" class="view" data-view-panel="links" aria-labelledby="links-heading">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">URL shortener</p>
+            <h1 id="links-heading">Your links</h1>
+            <p class="page-subtitle">Shorten a destination, share it anywhere, and watch every click land.</p>
+          </div>
+          <button type="button" id="refresh-links-btn" class="btn btn-secondary btn-sm">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+            Refresh
+          </button>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
+            </span>
+            <div><p class="stat-label">Total links</p><p id="stat-total-links" class="stat-value">0</p></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+            </span>
+            <div><p class="stat-label">Total clicks</p><p id="stat-total-clicks" class="stat-value">0</p></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+            </span>
+            <div><p class="stat-label">Active links</p><p id="stat-active-links" class="stat-value">0</p></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m16 7-4-4-4 4"/><path d="m8 17 4 4 4-4"/></svg>
+            </span>
+            <div class="stat-top"><p class="stat-label">Top link</p><p id="stat-top-link" class="stat-value stat-value-small">—</p></div>
+          </article>
+        </div>
+
+        <section class="panel create-panel" aria-labelledby="create-link-heading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="create-link-heading">Create a short link</h2>
+              <p class="panel-subtitle">Only <code>http://</code> and <code>https://</code> destinations are accepted.</p>
+            </div>
+            <span class="badge badge-mint">Validated</span>
+          </div>
+
+          <form id="link-form" class="link-form" novalidate>
+            <div class="link-form-grid">
+              <div class="field field-url">
+                <label for="link-url">Destination URL</label>
+                <input id="link-url" name="original_url" type="url" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2048" placeholder="https://example.com/articles/a-very-long-path" required>
+              </div>
+              <div class="field">
+                <label for="link-title">Title <span class="optional">optional</span></label>
+                <input id="link-title" name="title" type="text" maxlength="120" placeholder="Launch page" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="link-alias">Custom alias <span class="optional">optional</span></label>
+                <div class="input-prefix">
+                  <span id="short-domain-prefix" class="input-prefix-label">/</span>
+                  <input id="link-alias" name="custom_alias" type="text" maxlength="32" pattern="[A-Za-z0-9_\-]{3,32}" placeholder="launch-day" autocomplete="off" autocapitalize="none" spellcheck="false">
+                </div>
+              </div>
+              <div class="field">
+                <label for="link-expiry">Expires <span class="optional">optional</span></label>
+                <input id="link-expiry" name="expires_at" type="datetime-local">
+              </div>
+            </div>
+            <div id="link-form-error" class="alert alert-error" role="alert" hidden></div>
+            <div class="form-footer">
+              <p class="field-hint">Leave the alias empty and we’ll generate a random 7-character code.</p>
+              <button id="link-submit" type="submit" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
+                Shorten URL
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel links-panel" aria-labelledby="recent-links-heading">
+          <div class="panel-heading">
+            <h2 id="recent-links-heading">Recent links</h2>
+            <span id="links-meta" class="muted small"></span>
+          </div>
+          <div id="links-empty" class="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
+            </span>
+            <h3>No links yet</h3>
+            <p>Paste a destination above to create your first short link. Its click analytics will show up here.</p>
+          </div>
+          <div id="links-list" class="links-list"></div>
+        </section>
+      </section>
+
+      <!-- ------------------------------- CHAT ------------------------------ -->
+      <section id="chat-view" class="view" data-view-panel="chat" aria-labelledby="chat-heading" hidden>
+        <h1 id="chat-heading" class="sr-only">Chat rooms</h1>
+        <div class="chat-shell panel">
+          <aside class="rooms-pane" aria-label="Chat rooms">
+            <div class="rooms-head">
+              <div>
+                <h2>Rooms</h2>
+                <p id="rooms-meta" class="muted small">0 rooms</p>
+              </div>
+              <button type="button" id="new-room-btn" class="icon-btn icon-btn-accent" title="Create a room" aria-label="Create a room">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+
+            <form id="room-form" class="room-form" hidden novalidate>
+              <div class="field">
+                <label for="room-name">Room name</label>
+                <input id="room-name" name="name" type="text" maxlength="60" placeholder="Design crew" autocomplete="off" required>
+              </div>
+              <div class="field">
+                <label for="room-description">Description <span class="optional">optional</span></label>
+                <input id="room-description" name="description" type="text" maxlength="280" placeholder="What is this room for?" autocomplete="off">
+              </div>
+              <div id="room-form-error" class="alert alert-error" role="alert" hidden></div>
+              <div class="room-form-actions">
+                <button type="button" id="room-cancel-btn" class="btn btn-ghost btn-sm">Cancel</button>
+                <button type="submit" id="room-submit" class="btn btn-primary btn-sm">Create room</button>
+              </div>
+            </form>
+
+            <div id="rooms-empty" class="mini-empty" hidden>
+              <p>No rooms yet.</p>
+              <span>Create the first one and invite people in.</span>
+            </div>
+            <div id="rooms-list" class="rooms-list" role="list"></div>
+          </aside>
+
+          <section class="chat-main" aria-label="Conversation">
+            <div id="chat-placeholder" class="chat-placeholder">
+              <span class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H6l-3 2 1-5a8 8 0 1 1 17-5Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+              </span>
+              <h2>Pick a room to start chatting</h2>
+              <p>Join a room or create a new one. Messages arrive in real time and stay saved for later.</p>
+            </div>
+
+            <div id="chat-room" class="chat-room" hidden>
+              <header class="chat-header">
+                <div class="room-identity">
+                  <h2 id="room-title">#room</h2>
+                  <p id="room-desc-display" class="room-description"></p>
+                </div>
+                <div class="chat-header-meta">
+                  <span id="room-member-count" class="room-count">0 members</span>
+                  <span id="ws-status" class="status-pill status-connecting"><i></i><span id="ws-status-text">Connecting…</span></span>
+                  <button type="button" id="refresh-room-btn" class="icon-btn" title="Refresh room" aria-label="Refresh room">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn-danger mobile-room-action js-leave-room" title="Leave room" aria-label="Leave room" hidden>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn-danger mobile-room-action js-delete-room" title="Delete room" aria-label="Delete room" hidden>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>
+                  </button>
+                </div>
+              </header>
+
+              <div id="join-gate" class="join-gate" hidden>
+                <span class="join-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H6l-3 2 1-5a8 8 0 1 1 17-5Z"/><path d="M12 9v6M9 12h6"/></svg>
+                </span>
+                <h3>Join <span id="join-room-name">#room</span></h3>
+                <p>Become a member to read the conversation and send messages in real time.</p>
+                <button type="button" id="join-room-btn" class="btn btn-primary">Join room</button>
+              </div>
+
+              <div id="chat-active" class="chat-active" hidden>
+                <div id="messages-scroll" class="messages-scroll" tabindex="0">
+                  <button type="button" id="load-older-btn" class="btn btn-ghost btn-sm load-older" hidden>Load earlier messages</button>
+                  <div id="messages-list" class="messages-list" role="log" aria-live="polite" aria-relevant="additions"></div>
+                  <div id="messages-empty" class="messages-empty" hidden>
+                    <span class="empty-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H6l-3 2 1-5a8 8 0 1 1 17-5Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+                    </span>
+                    <p id="messages-empty-text">No messages yet. Say hello!</p>
+                  </div>
+                </div>
+                <div id="typing-indicator" class="typing-indicator" aria-live="polite"></div>
+                <form id="message-form" class="message-composer" novalidate>
+                  <textarea id="message-input" name="content" rows="1" maxlength="2000" placeholder="Write a message…" aria-label="Message" autocomplete="off"></textarea>
+                  <button type="submit" id="send-btn" class="btn btn-primary send-btn" title="Send message (Enter)">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    <span>Send</span>
+                  </button>
+                </form>
+                <p id="composer-hint" class="composer-hint">Enter to send · Shift+Enter for a new line</p>
+              </div>
+            </div>
+          </section>
+
+          <aside class="members-pane" aria-label="Room details">
+            <div class="members-head">
+              <h2>Members <span id="member-count-badge" class="badge">0</span></h2>
+              <span id="online-count" class="online-count"><i></i> 0 online</span>
+            </div>
+            <div id="members-list" class="members-list"></div>
+            <div id="room-actions" class="room-actions">
+              <button type="button" id="leave-room-btn" class="btn btn-secondary btn-block btn-sm js-leave-room" hidden>Leave room</button>
+              <button type="button" id="delete-room-btn" class="btn btn-danger-ghost btn-block btn-sm js-delete-room" hidden>Delete room</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================ LINK DIALOG =========================== -->
+  <dialog id="link-dialog" class="modal" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">Link details</p>
+          <h2 id="modal-title">Short link</h2>
+        </div>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="modal-short-row">
+          <a id="modal-short-url" class="modal-short-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+          <button type="button" id="copy-modal-url-btn" class="btn btn-secondary btn-sm">Copy</button>
+        </div>
+
+        <div class="mini-stat-grid">
+          <div class="mini-stat"><span>Total clicks</span><strong id="modal-clicks">0</strong></div>
+          <div class="mini-stat"><span>Last click</span><strong id="modal-last-click">Never</strong></div>
+          <div class="mini-stat"><span>Status</span><strong id="modal-status">Active</strong></div>
+        </div>
+
+        <section class="modal-section" aria-labelledby="edit-link-heading">
+          <h3 id="edit-link-heading">Edit link</h3>
+          <form id="edit-link-form" class="edit-form" novalidate>
+            <div class="field">
+              <label for="edit-link-url">Destination URL</label>
+              <input id="edit-link-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2048" required>
+            </div>
+            <div class="field">
+              <label for="edit-link-title">Title</label>
+              <input id="edit-link-title" type="text" maxlength="120" autocomplete="off" placeholder="Optional label">
+            </div>
+            <div class="edit-row">
+              <div class="field">
+                <label for="edit-link-expiry">Expires</label>
+                <input id="edit-link-expiry" type="datetime-local">
+              </div>
+              <label class="checkbox-field" for="edit-link-active">
+                <input id="edit-link-active" type="checkbox">
+                <span><strong>Active</strong><small>Allow redirects to this destination</small></span>
+              </label>
+            </div>
+            <div id="edit-link-error" class="alert alert-error" role="alert" hidden></div>
+            <div class="edit-actions">
+              <button type="submit" id="save-link-btn" class="btn btn-primary btn-sm">Save changes</button>
+              <button type="button" id="delete-link-btn" class="btn btn-danger-ghost btn-sm">Delete link</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="modal-section" aria-labelledby="recent-clicks-heading">
+          <h3 id="recent-clicks-heading">Recent clicks</h3>
+          <div id="clicks-list" class="clicks-list"></div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================== CONFIRM DIALOG ========================= -->
+  <dialog id="confirm-dialog" class="modal modal-sm" aria-labelledby="confirm-title">
+    <form method="dialog" class="modal-card confirm-card">
+      <span class="confirm-icon" id="confirm-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/></svg>
+      </span>
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-message" class="muted"></p>
+      <div class="confirm-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary" id="confirm-cancel-btn">Cancel</button>
+        <button type="submit" value="confirm" class="btn btn-danger" id="confirm-ok-btn">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">LinkTalk needs JavaScript enabled to run this interface. The REST API remains available at <code>/docs</code>.</div>
+  </noscript>
+</body>
+</html>
